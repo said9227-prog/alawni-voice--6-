@@ -1,0 +1,6 @@
+{
+  "name": "ALAWNI VOICE",
+  "description": "Offline English voice assistant for Android powered by Moonshine Tiny with a floating voice button, customizable command aliases, Accessibility automation, and local model management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

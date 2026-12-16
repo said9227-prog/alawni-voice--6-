@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ALAWNI VOICE</string>
+    <string name="app_subtitle">العوني الصوتي</string>
+    <string name="accessibility_service_label">ALAWNI VOICE Control</string>
+    <string name="accessibility_service_description">Optional accessibility service used only on your spoken command to navigate back, go home, scroll, tap labeled controls, or enter text. Never reads passwords or payment screens.</string>
+    <string name="notification_channel_name">Floating Voice Assistant</string>
+    <string name="notification_channel_desc">Keeps the floating offline voice button active across apps</string>
+    <string name="notification_title">ALAWNI VOICE Active</string>
+    <string name="notification_text">Tap floating button to speak an English command offline</string>
+</resources>
