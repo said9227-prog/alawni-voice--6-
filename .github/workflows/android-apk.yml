@@ -7,23 +7,37 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build-and-test:
     name: Build Debug & Release APKs
     runs-on: ubuntu-latest
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
 
-      - name: Set up Android SDK
+      # Do not request the obsolete SDK package "tools": it was removed from
+      # Google's SDK repository and makes setup-android fail before Gradle runs.
+      - name: Set up Android SDK command-line tools
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install required Android SDK packages
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager --install "platforms;android-36-ext1" "build-tools;36.1.0" "platform-tools"
+          sdkmanager --list_installed
 
       - name: Setup Gradle & Cache
         uses: gradle/actions/setup-gradle@v4
@@ -37,8 +51,14 @@ jobs:
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
 
-      - name: Build Release APK (unsigned or configured signing)
-        run: ./gradlew :app:assembleRelease --stacktrace || echo "Release signing requires keystore secrets; debug APK built."
+      - name: Build Release APK (best effort)
+        continue-on-error: true
+        run: ./gradlew :app:assembleRelease --stacktrace
+
+      - name: Verify Debug APK exists
+        run: |
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          ls -lh app/build/outputs/apk/debug/*.apk
 
       - name: Collect Build Logs & APK Artifacts
         if: always()
@@ -49,4 +69,4 @@ jobs:
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/apk/release/*.apk
             app/build/reports/tests/testDebugUnitTest/**
-          if-no-files-found: warn
+          if-no-files-found: error
