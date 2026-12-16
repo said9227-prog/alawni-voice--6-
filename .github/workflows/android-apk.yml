@@ -36,7 +36,7 @@ jobs:
       - name: Install required Android SDK packages
         run: |
           yes | sdkmanager --licenses
-          sdkmanager --install "platforms;android-36-ext1" "build-tools;36.1.0" "platform-tools"
+          sdkmanager --install "platforms;android-36" "build-tools;36.1.0" "platform-tools"
           sdkmanager --list_installed
 
       - name: Setup Gradle & Cache
